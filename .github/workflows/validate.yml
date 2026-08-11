@@ -1,0 +1,54 @@
+name: Validate diagnostic kit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell-parse:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse PowerShell scripts
+        shell: powershell
+        run: |
+          $failed = $false
+          Get-ChildItem -Path . -Filter *.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            )
+            if ($errors.Count -gt 0) {
+              Write-Host "Parser errors in $($_.Name)" -ForegroundColor Red
+              $errors | Format-List
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Verify required files
+        shell: powershell
+        run: |
+          $required = @(
+            'Run-MahdiyarDiagnostics.ps1',
+            'Compare-Reports.ps1',
+            'Start-Diagnostics.cmd',
+            'Compare-Reports.cmd',
+            'Mahdiyar-Laptop-Health-Checklist.xlsx',
+            'README.md',
+            'LICENSE'
+          )
+          $missing = @($required | Where-Object { -not (Test-Path $_) })
+          if ($missing.Count -gt 0) {
+            Write-Error "Missing required files: $($missing -join ', ')"
+            exit 1
+          }
+

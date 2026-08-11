@@ -1,0 +1,23 @@
+# Generated diagnostic reports may contain sensitive device identifiers.
+Reports/
+**/Reports/
+Evidence/
+Raw/
+
+*.log
+*.evtx
+Battery-Report.*
+SleepStudy.html
+Power-Energy-Report.html
+Mahdiyar-Diagnostic-Report.html
+Automated-Checks.csv
+Checklist-AutoResults.csv
+Initial-vs-Return-Comparison-*.csv
+Initial-vs-Return-Comparison-*.html
+
+# Common editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

@@ -1,0 +1,11 @@
+Mahdiyar Laptop Diagnostic Kit contains no third-party diagnostic executable.
+
+The names HWiNFO, CrystalDiskInfo, CrystalDiskMark, OCCT, MemTest86, Dell, HP, Lenovo,
+Microsoft and Windows belong to their respective owners.
+
+Obtain each optional tool from its official source and review its current license before business use.
+In particular, HWiNFO and OCCT require an appropriate commercial/business license for organizational use.
+
+The included PowerShell script uses built-in Windows management interfaces and command-line tools.
+It is provided as an internal diagnostic aid and does not replace manufacturer diagnostics, warranty terms,
+professional repair assessment, procurement specifications, or an approved HR/asset damage policy.
